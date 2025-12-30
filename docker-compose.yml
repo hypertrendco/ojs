@@ -1,0 +1,38 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      - ./config.inc.php:/var/www/html/config.inc.php
+      - ojs_data:/var/www/files
+    environment:
+      - OJS_DB_HOST=db
+      - OJS_DB_USER=ojs
+      - OJS_DB_PASSWORD=ojs
+      - OJS_DB_NAME=ojs
+      - OJS_DB_DRIVER=mysqli
+    depends_on:
+      - db
+    networks:
+      - ojs-network
+
+  db:
+    image: mirror.gcr.io/library/mariadb:10.11
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_DATABASE=ojs
+      - MYSQL_USER=ojs
+      - MYSQL_PASSWORD=ojs
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - ojs-network
+
+volumes:
+  ojs_data:
+  db_data:
+
+networks:
+  ojs-network:
+    driver: bridge
