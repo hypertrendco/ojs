@@ -1,0 +1,24 @@
+<template>
+	<div class="flex flex-col gap-4">
+		<div>
+			<PkpButton @click="saveDocument">Save</PkpButton>
+		</div>
+		<div class="p-4 border rounded">
+			<h2 class="text-lg-bold">Editor Unavailable</h2>
+			<p>The SciFlow editor is not available in this deployment.</p>
+		</div>
+	</div>
+</template>
+
+<script setup>
+import PkpButton from '@/components/Button/Button.vue';
+
+const props = defineProps({
+	submission: {type: Object, required: true},
+	publication: {type: Object, required: true},
+});
+
+function saveDocument() {
+    console.warn('Save not implemented in stub.');
+}
+</script>
